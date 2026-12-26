@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>临床药师十维能力评价系统 · 演示</title>
+<style>
+:root{
+  --ink:#2C2B29; --acc:#9E2E26; --acc2:#C06056; --bg:#8E2B24; --card:#FFFFFF;
+  --line:#E6DAD6; --muted:#7C6E6A; --c1:#2B5F4E; --c2:#63A88E; --c3:#D08C4F; --c4:#8FA39B;
+  --t1:#FBEDEA; --t2:#F8EFEC; --t3:#FBF1E7; --t4:#F2EDEB; --sheet:#FCF8F7;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:#FBEDEA;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 26px 40px;background:var(--sheet);color:var(--ink);
+  border-radius:0 0 20px 20px;box-shadow:0 18px 46px rgba(60,10,6,.28);flex:1 1 auto;width:100%}
+header.top{background:#7A231E;border-bottom:1px solid rgba(255,255,255,.14);position:sticky;top:0;z-index:20}
+.topin{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:700;font-size:16px;letter-spacing:.2px;color:#FFFFFF;cursor:pointer}
+.brand span{color:#F6CFC8}
+.topin .sp{flex:1}
+.navlink{font-size:13.5px;color:rgba(255,255,255,.82);cursor:pointer;padding:6px 10px;border-radius:8px}
+.navlink:hover{background:rgba(255,255,255,.16);color:#fff}
+h1{font-size:26px;line-height:1.35;margin:34px 0 10px;font-weight:700;letter-spacing:.3px}
+h2{font-size:18px;margin:30px 0 12px;font-weight:700}
+h3{font-size:15px;margin:20px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.lead{color:var(--muted);font-size:15px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:16px 0}
+.card.tight{padding:16px 18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--acc);
+  background:var(--acc);color:#fff;padding:10px 20px;border-radius:10px;font-size:14.5px;cursor:pointer;
+  font-family:inherit;transition:.15s}
+.btn:hover{background:#356b57}
+.btn.ghost{background:#fff;color:var(--acc)}
+.btn.ghost:hover{background:var(--t2)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],input[type=password],input[type=tel],select{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14.5px;
+  font-family:inherit;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--acc2);box-shadow:0 0 0 3px rgba(99,168,142,.14)}
+label.f{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;background:var(--t2);color:var(--acc)}
+.tag.warn{background:var(--t3);color:#9B6224}
+.tag.gray{background:#EEF1EF;color:var(--muted)}
+.hr{height:1px;background:var(--line);margin:20px 0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.center{text-align:center}
+.row{display:flex;align-items:center;gap:12px}
+.row.wrapf{flex-wrap:wrap}
+.sp{flex:1}
+
+/* 入口 */
+.entry{cursor:pointer;transition:.18s;border:1px solid var(--line);border-radius:14px;padding:26px 24px;background:var(--card)}
+.entry:hover{border-color:var(--acc2);transform:translateY(-2px)}
+.entry h3{margin:0 0 6px;font-size:17px}
+.entry ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+.entry ul li{margin:3px 0}
+
+/* 答题 */
+.qnum{font-size:12.5px;color:var(--acc);letter-spacing:.5px;font-weight:600}
+.qtext{font-size:16.5px;line-height:1.7;margin:8px 0 18px}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:620px}
+.scale button{padding:12px 0;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;
+  font-family:inherit;font-size:14px;color:var(--ink)}
+.scale button:hover{border-color:var(--acc2)}
+.scale button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.scaleax{display:flex;justify-content:space-between;max-width:620px;font-size:12px;color:var(--muted);margin-top:6px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;margin-bottom:9px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);line-height:1.6}
+.opt:hover{border-color:var(--acc2);background:var(--t2)}
+.opt.on{border-color:var(--acc);background:var(--t2);font-weight:600}
+.pbar{height:4px;background:#E9EFEB;border-radius:99px;overflow:hidden;margin:16px 0 26px}
+.pbar i{display:block;height:100%;background:var(--acc);transition:.25s}
+.vignette{background:var(--t2);border-left:3px solid var(--acc2);padding:14px 16px;border-radius:0 10px 10px 0;
+  font-size:14px;line-height:1.75;margin-bottom:16px;color:#2C463C}
+
+/* 结果 */
+.score{display:flex;align-items:baseline;gap:10px}
+.score b{font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1}
+.score i{font-style:normal;color:var(--muted);font-size:13px}
+.bars{margin-top:6px}
+.bar{display:grid;grid-template-columns:112px 1fr 54px;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.bar .lab{color:#34514A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .track{height:9px;background:#EDF1EF;border-radius:99px;position:relative}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#7FB39C}
+.bar.e .fill{background:#2B5F4E}
+.bar .mark{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:#B9A07A}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;color:#274A3F}
+.sechead{font-size:12.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.6px}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:6px 12px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;font-weight:700;font-size:15px}
+
+/* 四象限 */
+.qwrap{position:relative;width:100%}
+svg.q{width:100%;height:auto;display:block;user-select:none}
+svg.q .pt{cursor:pointer}
+svg.q text{font-family:inherit}
+.lgd{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+.lgd i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tb th,table.tb td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.tb th{background:var(--t2);font-weight:600;color:#2A4B40;font-size:12.5px}
+table.tb td.num,table.tb th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.tb tr:hover td{background:#FAFBFA}
+.adv{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px;background:#FCFDFC}
+.adv h4{margin:0 0 8px;font-size:14.5px}
+.adv ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#3A5348}
+.adv ul li{margin:4px 0}
+.qrbox{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.qr{width:168px;height:168px;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff;flex:none}
+.qr canvas,.qr img{width:100%;height:100%;display:block;border-radius:6px}
+.qrph{width:100%;height:100%;display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);gap:2px}
+.qrph i{background:#1C3B32;border-radius:1px}
+.qrph i.w{background:transparent}
+code.inline{background:#EEF2F0;padding:2px 6px;border-radius:5px;font-size:12.5px;word-break:break-all}
+.note{background:var(--t2);border-radius:10px;padding:12px 14px;font-size:13px;color:#33544A;margin:12px 0}
+.foot{color:var(--muted);font-size:12.5px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+footer.site{background:#6E1E19;color:rgba(255,255,255,.8);flex:none;margin-top:0}
+footer.site .sitein{max-width:1040px;margin:0 auto;padding:20px 26px;display:flex;justify-content:center;
+  align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;letter-spacing:.4px;text-align:center}
+footer.site b{color:#fff;font-weight:600;letter-spacing:.6px}
+footer.site .dot{opacity:.45}
+.btn.ghost{background:#fff;color:var(--acc)}
+input[type=file]{font-family:inherit;font-size:13px;color:var(--muted);width:100%}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(28,59,50,.94);color:#fff;
+  padding:10px 18px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.on{opacity:1}
+
+/* ===== 高端版式 ===== */
+.hero{background:linear-gradient(135deg,#7E241E 0%,#5E1A16 58%,#4A1310 100%);margin:0 -26px;padding:58px 26px 46px;
+  color:#fff;position:relative;overflow:hidden;border-radius:0 0 22px 22px}
+.hero:after{content:'';position:absolute;right:-130px;top:-150px;width:460px;height:460px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,162,39,.26),rgba(201,162,39,0) 68%)}
+.hero:before{content:'';position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,rgba(201,162,39,0),#C9A227,rgba(201,162,39,0))}
+.heroin{max-width:1000px;margin:0 auto;position:relative;z-index:1}
+.kick{font-size:12px;letter-spacing:3.2px;color:#E7C6AE}
+.hero h1{font-family:"Noto Serif SC",Songti SC,SimSun,serif;font-size:39px;line-height:1.25;margin:16px 0 0;
+  font-weight:600;letter-spacing:1.5px;color:#fff}
+.gline{width:54px;height:2px;background:#C9A227;margin:20px 0 16px}
+.hsub{font-size:15.5px;color:rgba(255,255,255,.85);letter-spacing:1.6px;margin:0}
+.seck{display:flex;align-items:center;gap:10px;margin:38px 0 10px;font-family:"Noto Serif SC",Songti SC,serif;
+  font-size:19px;font-weight:600;color:#2C2B29;letter-spacing:.6px}
+.seck .num{font-family:inherit;font-size:11.5px;color:#C9A227;letter-spacing:2px}
+.seck .rule{flex:1;height:1px;background:linear-gradient(90deg,#EADCD6,rgba(234,220,214,0))}
+.concept-card{padding:14px 10px 6px;background:#FFFDFC}
+svg.concept{width:100%;height:auto;display:block}
+.entry{border-radius:16px;padding:30px 28px;background:linear-gradient(#fff,#FFFCFB);
+  box-shadow:0 1px 2px rgba(90,30,20,.04)}
+.entry:hover{border-color:#DCA9A1;transform:translateY(-3px);box-shadow:0 20px 44px rgba(110,30,20,.13)}
+.entry h3{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;letter-spacing:.8px}
+.entry .go{font-size:12.5px;color:var(--acc);letter-spacing:1px}
+.card{border-radius:16px;box-shadow:0 1px 2px rgba(90,30,20,.04)}
+h2{font-family:"Noto Serif SC",Songti SC,serif;letter-spacing:.6px}
+table.tb th{letter-spacing:.4px}
+@media(max-width:760px){
+  .hero{padding:40px 22px 34px;margin:0 -26px}
+  .hero h1{font-size:27px;letter-spacing:.8px}
+}
+
+.cm{display:none}
+@media(max-width:620px){ svg.q .qlab{display:none} }
+@media(max-width:820px){
+  svg.concept{display:none}
+  .cm{display:block;padding:6px 4px 2px}
+  .cmrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cmbox{border:1px solid #EBDDD8;border-radius:12px;padding:12px 12px 10px;background:#fff}
+  .cmbox .k{display:block;font-size:10.5px;letter-spacing:1.6px;color:#9E2E26}
+  .cmbox b{display:block;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;margin-top:3px;color:#2C2B29}
+  .cmbox em{display:block;font-style:normal;font-size:10.5px;color:#9C8A86;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+  .chips span{font-size:10px;padding:3px 6px;border-radius:999px;background:#FBF4F1;border:1px solid #F0E1DB;color:#5B4A46}
+  .cmarrow{position:relative;text-align:center;font-size:11px;color:#8A7C78;padding:14px 0 10px}
+  .cmarrow:before{content:'';position:absolute;left:50%;top:2px;width:1px;height:10px;background:#D9C6BF}
+  .cmatrix{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:12px;overflow:hidden;background:#fff}
+  .cq{padding:14px 8px 12px;text-align:center}
+  .cq b{display:block;font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;line-height:1.2}
+  .cq span{display:block;font-size:11.5px;color:#45443F;margin-top:4px}
+  .cq i{display:block;font-style:normal;font-size:10px;color:#8A7C78;margin-top:3px}
+  .cbar{background:#7A231E;color:#fff;border-radius:12px;text-align:center;padding:12px;font-size:13.5px;letter-spacing:1.2px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand" data-go="#/">临床药师<span>十维能力评价</span></div>
+  <div class="sp"></div>
+  <div class="navlink" data-go="#/">首页</div>
+  <div class="navlink" data-go="#/p/result" id="navP">个人结果</div>
+  <div class="navlink" data-go="#/d/panel" id="navD">科室面板</div>
+</div></header>
+<div class="wrap" id="app"></div>
+<footer class="site"><div class="sitein">
+  <b>中国医科大学附属第一医院　药学部</b><span class="dot">·</span>
+  <span>版权所有</span><span class="dot">·</span>
+  <span>制作人　赵春阳</span><span class="dot">·</span>
+  <span>2026</span>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 数据 ================= */
+const DB = [[1,1,"Ⅳ",17.0,14.7,0.0,21.7,0.0,0.0,40.0,25.0,10.0,30.0,20.0],[2,0,"Ⅲ",70.0,83.3,83.3,83.3,84.3,83.3,80.0,32.5,80.0,80.0,10.0],[3,2,"Ⅳ",72.6,66.7,100.0,97.2,83.3,59.3,90.0,47.5,70.0,60.0,50.0],[4,1,"Ⅲ",77.2,87.5,88.8,85.0,89.7,81.5,80.0,85.0,50.0,80.0,20.0],[5,1,"Ⅰ",80.5,93.7,88.8,98.3,99.0,100.0,60.0,52.5,60.0,80.0,80.0],[6,1,"Ⅲ",73.4,85.3,83.3,85.0,83.3,83.3,100.0,42.5,60.0,60.0,50.0],[7,1,"Ⅰ",77.1,83.3,83.3,86.7,83.3,83.3,70.0,87.5,80.0,30.0,90.0],[8,1,"Ⅱ",69.4,73.0,38.8,93.3,88.5,76.0,90.0,25.0,100.0,100.0,30.0],[9,1,"Ⅰ",78.0,91.7,66.7,91.7,88.5,90.7,80.0,62.5,100.0,40.0,90.0],[10,1,"Ⅲ",72.7,81.3,94.5,80.0,98.0,100.0,60.0,52.5,80.0,20.0,80.0],[11,1,"Ⅰ",77.5,83.3,83.3,96.7,87.5,85.2,80.0,57.5,80.0,60.0,70.0],[12,1,"Ⅰ",84.3,83.3,88.8,83.3,84.3,83.3,80.0,92.5,80.0,90.0,70.0],[13,1,"Ⅰ",77.6,79.2,83.3,95.0,98.0,94.5,80.0,35.0,50.0,90.0,80.0],[14,1,"Ⅰ",76.1,68.7,88.8,95.0,90.7,87.0,80.0,100.0,70.0,40.0,30.0],[15,1,"Ⅰ",79.0,83.3,100.0,93.3,87.5,83.3,60.0,90.0,60.0,40.0,90.0],[16,1,"Ⅰ",85.0,75.0,100.0,91.7,83.3,70.3,100.0,100.0,90.0,90.0,30.0],[17,1,"Ⅲ",72.4,79.2,83.3,95.0,88.5,81.5,50.0,45.0,50.0,100.0,50.0],[18,1,"Ⅰ",81.6,95.8,100.0,98.3,100.0,98.2,100.0,60.0,70.0,50.0,40.0],[19,1,"Ⅰ",76.1,83.3,83.3,83.3,83.3,85.2,80.0,97.5,70.0,50.0,30.0],[20,1,"Ⅳ",68.9,66.7,83.3,78.3,78.2,70.3,90.0,32.5,50.0,80.0,60.0],[21,1,"Ⅳ",56.5,60.3,33.3,70.0,78.2,79.7,70.0,27.5,60.0,70.0,30.0],[22,1,"Ⅳ",64.6,56.3,72.2,80.0,78.2,63.0,20.0,67.5,100.0,50.0,80.0],[23,1,"Ⅰ",88.9,100.0,100.0,100.0,100.0,98.2,100.0,60.0,80.0,60.0,100.0],[24,1,"Ⅰ",82.7,93.7,100.0,93.3,99.0,98.2,30.0,97.5,70.0,100.0,30.0],[25,1,"Ⅰ",80.7,91.7,100.0,91.7,100.0,100.0,70.0,52.5,80.0,90.0,30.0],[26,1,"Ⅳ",50.8,45.8,50.0,61.7,55.2,55.5,80.0,60.0,40.0,30.0,20.0],[27,1,"Ⅳ",41.7,50.0,50.0,50.0,50.0,50.0,50.0,27.5,20.0,20.0,50.0],[28,1,"Ⅰ",87.7,100.0,100.0,100.0,100.0,98.2,90.0,82.5,90.0,70.0,40.0],[29,1,"Ⅱ",71.5,79.2,66.7,68.3,77.0,77.8,70.0,35.0,80.0,80.0,100.0],[30,1,"Ⅲ",68.0,83.3,83.3,83.3,83.3,83.3,70.0,27.5,80.0,50.0,50.0],[31,1,"Ⅳ",62.4,52.0,66.7,70.0,77.0,77.8,70.0,32.5,50.0,70.0,70.0],[32,1,"Ⅳ",70.5,85.3,66.7,91.7,81.3,77.8,80.0,75.0,30.0,60.0,40.0],[33,1,"Ⅳ",71.2,77.0,83.3,68.3,82.3,83.3,60.0,57.5,70.0,80.0,50.0],[34,1,"Ⅳ",69.7,75.0,83.3,83.3,83.3,83.3,100.0,52.5,20.0,60.0,40.0],[35,1,"Ⅳ",57.5,77.0,50.0,86.7,77.0,74.0,60.0,30.0,70.0,20.0,50.0],[36,1,"Ⅳ",64.9,77.0,72.2,95.0,81.3,83.3,20.0,37.5,90.0,50.0,70.0],[37,1,"Ⅰ",86.4,93.7,88.8,100.0,96.8,100.0,90.0,67.5,100.0,90.0,40.0],[38,1,"Ⅰ",84.4,98.0,100.0,98.3,99.0,100.0,100.0,37.5,90.0,50.0,90.0],[39,1,"Ⅱ",79.0,83.3,77.8,81.7,79.2,83.3,70.0,67.5,90.0,70.0,100.0],[40,1,"Ⅳ",63.5,79.2,44.5,78.3,83.3,85.2,100.0,25.0,50.0,50.0,50.0],[41,1,"Ⅰ",89.4,87.5,100.0,98.3,100.0,100.0,90.0,100.0,60.0,90.0,50.0],[42,1,"Ⅳ",61.6,58.3,50.0,86.7,76.0,66.7,70.0,37.5,90.0,60.0,40.0],[43,1,"Ⅳ",52.1,50.0,50.0,50.0,50.0,50.0,60.0,57.5,60.0,80.0,0.0],[44,1,"Ⅳ",62.7,64.7,55.5,83.3,79.2,72.2,70.0,55.0,50.0,50.0,50.0],[45,0,"Ⅰ",83.1,100.0,83.3,98.2,97.0,92.5,100.0,60.0,80.0,70.0,50.0],[46,1,"Ⅳ",62.4,54.2,66.7,88.3,82.3,72.2,70.0,42.5,100.0,30.0,40.0],[47,1,"Ⅰ",80.3,83.3,83.3,83.3,83.3,83.3,100.0,85.0,60.0,40.0,100.0],[48,1,"Ⅰ",83.5,91.7,100.0,98.3,100.0,100.0,60.0,92.5,50.0,70.0,60.0],[49,1,"Ⅰ",81.7,89.7,88.8,98.3,84.3,83.3,80.0,82.5,80.0,80.0,40.0],[50,1,"Ⅱ",66.6,37.5,72.2,86.7,95.8,72.2,50.0,27.5,80.0,100.0,70.0],[51,1,"Ⅰ",74.7,70.8,83.3,88.3,88.5,92.7,100.0,42.5,70.0,60.0,60.0],[52,1,"Ⅳ",64.0,73.0,44.5,86.7,75.0,68.5,70.0,50.0,30.0,80.0,60.0],[53,1,"Ⅲ",75.5,79.2,94.5,100.0,93.7,87.0,80.0,40.0,80.0,90.0,10.0],[54,1,"Ⅲ",69.4,73.0,77.8,98.3,89.7,77.8,100.0,25.0,70.0,60.0,30.0],[55,1,"Ⅳ",68.0,79.2,72.2,83.3,81.3,83.3,100.0,30.0,10.0,80.0,50.0],[56,1,"Ⅳ",50.2,29.2,50.0,61.7,55.2,48.2,20.0,57.5,40.0,90.0,50.0],[57,1,"Ⅳ",44.8,27.0,50.0,40.0,56.3,50.0,80.0,25.0,50.0,30.0,50.0],[58,1,"Ⅰ",87.2,100.0,100.0,100.0,100.0,100.0,80.0,62.5,100.0,70.0,70.0],[59,1,"Ⅳ",54.8,50.0,38.8,51.7,58.3,55.5,80.0,65.0,30.0,80.0,20.0],[60,0,"Ⅳ",64.8,66.7,73.0,72.2,64.7,65.2,70.0,60.0,50.0,90.0,20.0],[61,0,"Ⅳ",62.4,72.2,79.2,77.8,64.7,57.5,40.0,62.5,60.0,70.0,30.0],[62,0,"Ⅱ",85.2,83.3,79.2,81.5,82.3,83.3,90.0,97.5,70.0,80.0,100.0],[63,0,"Ⅳ",66.5,16.7,100.0,98.2,98.0,60.7,20.0,95.0,80.0,60.0,40.0],[64,1,"Ⅳ",54.4,62.5,44.5,66.7,70.8,51.8,90.0,25.0,60.0,70.0,0.0],[65,0,"Ⅱ",66.8,22.2,81.3,90.7,81.3,48.5,50.0,77.5,40.0,100.0,70.0],[66,0,"Ⅱ",67.2,55.5,66.7,64.8,73.5,56.0,90.0,85.0,70.0,60.0,40.0],[67,0,"Ⅰ",87.6,83.3,100.0,100.0,100.0,98.5,90.0,90.0,80.0,70.0,60.0],[68,0,"Ⅰ",88.0,100.0,100.0,100.0,100.0,100.0,100.0,45.0,80.0,90.0,70.0],[69,1,"Ⅰ",76.1,79.2,83.3,95.0,93.7,72.2,100.0,40.0,70.0,50.0,90.0],[70,1,"Ⅰ",76.4,85.3,88.8,90.0,84.3,85.2,100.0,25.0,100.0,70.0,50.0],[71,0,"Ⅰ",81.9,66.7,100.0,100.0,94.2,81.8,80.0,62.5,90.0,90.0,60.0],[72,0,"Ⅲ",80.9,100.0,100.0,100.0,100.0,100.0,100.0,60.0,40.0,70.0,20.0],[73,1,"Ⅲ",71.9,68.7,100.0,100.0,100.0,83.3,50.0,45.0,80.0,40.0,70.0],[74,2,"Ⅳ",65.9,73.3,79.2,80.5,76.2,64.8,30.0,80.0,50.0,50.0,70.0],[75,0,"Ⅰ",85.6,83.3,85.3,88.8,89.2,95.5,70.0,100.0,60.0,80.0,100.0],[76,0,"Ⅱ",63.8,27.8,75.0,79.7,71.5,56.0,50.0,82.5,100.0,70.0,30.0],[77,2,"Ⅳ",68.7,63.3,87.5,86.2,92.8,79.7,40.0,57.5,90.0,90.0,0.0],[78,0,"Ⅰ",84.2,83.3,83.3,83.3,83.3,83.3,80.0,85.0,80.0,90.0,90.0],[79,0,"Ⅲ",82.0,100.0,100.0,100.0,100.0,100.0,60.0,100.0,80.0,40.0,30.0],[80,0,"Ⅰ",80.1,88.8,85.3,87.0,82.3,77.3,80.0,75.0,60.0,100.0,50.0],[81,1,"Ⅰ",78.8,83.3,83.3,83.3,83.3,83.3,70.0,37.5,80.0,100.0,100.0],[82,1,"Ⅲ",65.1,83.3,83.3,83.3,83.3,83.3,100.0,45.0,20.0,40.0,10.0],[83,0,"Ⅰ",89.0,88.8,100.0,100.0,97.0,90.8,80.0,75.0,100.0,100.0,60.0],[84,2,"Ⅱ",81.0,83.3,83.3,83.3,83.3,79.7,100.0,95.0,70.0,60.0,60.0],[85,0,"Ⅰ",80.2,83.3,93.7,87.0,98.0,86.3,30.0,100.0,70.0,100.0,40.0],[86,0,"Ⅳ",62.8,66.7,66.7,64.8,62.7,65.2,90.0,62.5,10.0,60.0,60.0],[87,2,"Ⅰ",84.3,90.0,100.0,100.0,100.0,72.2,90.0,67.5,90.0,80.0,50.0],[88,0,"Ⅱ",69.9,66.7,83.3,85.2,79.3,63.7,100.0,75.0,100.0,10.0,40.0],[89,0,"Ⅰ",90.2,100.0,100.0,100.0,100.0,100.0,80.0,95.0,80.0,100.0,30.0],[90,2,"Ⅰ",89.8,86.7,85.3,94.5,85.0,83.3,100.0,100.0,70.0,100.0,80.0],[91,1,"Ⅱ",73.3,66.7,66.7,98.3,86.5,85.2,80.0,40.0,60.0,70.0,100.0],[92,2,"Ⅳ",40.9,16.7,54.2,55.5,49.2,29.7,60.0,40.0,40.0,40.0,20.0],[93,0,"Ⅳ",66.0,50.0,62.5,79.7,82.3,71.2,40.0,87.5,80.0,70.0,40.0],[94,0,"Ⅲ",81.8,100.0,100.0,100.0,100.0,100.0,100.0,55.0,70.0,50.0,40.0],[95,0,"Ⅰ",79.8,83.3,85.3,96.3,85.3,84.8,90.0,57.5,100.0,80.0,40.0],[96,0,"Ⅳ",64.2,61.2,85.3,94.5,79.3,66.7,70.0,72.5,60.0,10.0,40.0],[97,0,"Ⅰ",86.8,94.5,98.0,100.0,97.0,94.0,70.0,100.0,90.0,60.0,60.0],[98,0,"Ⅰ",86.1,94.5,91.7,100.0,99.0,98.5,60.0,77.5,80.0,70.0,100.0],[99,0,"Ⅰ",81.7,88.8,100.0,98.2,94.2,89.3,90.0,77.5,80.0,60.0,30.0],[100,1,"Ⅳ",60.3,52.0,55.5,76.7,71.8,55.5,30.0,75.0,100.0,50.0,50.0],[101,0,"Ⅰ",87.1,100.0,98.0,100.0,100.0,100.0,100.0,72.5,100.0,90.0,0.0],[102,0,"Ⅰ",78.3,88.8,98.0,98.2,98.0,83.3,50.0,80.0,100.0,50.0,40.0],[103,0,"Ⅱ",78.8,83.3,77.0,83.3,83.3,83.3,80.0,50.0,90.0,90.0,80.0],[104,1,"Ⅲ",70.0,83.3,83.3,83.3,83.3,83.3,60.0,42.5,80.0,60.0,50.0],[105,1,"Ⅱ",62.2,45.8,55.5,86.7,79.2,46.3,80.0,60.0,80.0,40.0,60.0],[106,1,"Ⅲ",75.4,83.3,100.0,98.3,95.8,85.2,40.0,30.0,80.0,80.0,80.0],[107,1,"Ⅲ",78.6,100.0,100.0,100.0,100.0,100.0,70.0,42.5,80.0,60.0,40.0],[108,0,"Ⅳ",64.1,44.5,79.2,92.7,64.7,44.0,60.0,52.5,50.0,90.0,60.0],[109,0,"Ⅰ",90.1,100.0,100.0,100.0,100.0,97.0,90.0,75.0,90.0,80.0,70.0],[110,0,"Ⅱ",63.7,38.8,70.8,68.5,62.7,60.7,60.0,77.5,80.0,40.0,90.0],[111,0,"Ⅳ",59.0,0.0,85.3,98.2,73.5,44.0,60.0,77.5,90.0,40.0,30.0],[112,0,"Ⅱ",73.9,72.2,73.0,92.7,93.2,81.8,70.0,47.5,70.0,80.0,70.0],[113,0,"Ⅳ",56.7,33.3,56.3,77.8,50.0,39.3,40.0,80.0,50.0,60.0,80.0],[114,0,"Ⅱ",73.8,61.2,83.3,77.8,76.5,65.2,90.0,82.5,60.0,70.0,60.0],[115,0,"Ⅳ",62.9,72.2,64.7,90.7,55.8,80.3,100.0,37.5,80.0,20.0,40.0],[116,0,"Ⅱ",64.2,33.3,83.3,79.7,73.5,51.5,80.0,40.0,90.0,80.0,40.0],[117,0,"Ⅱ",82.2,94.5,81.3,81.5,81.3,77.3,90.0,95.0,70.0,90.0,40.0],[118,0,"Ⅱ",63.7,61.2,45.8,70.3,54.0,69.7,100.0,27.5,30.0,100.0,80.0],[119,0,"Ⅳ",55.0,22.2,64.7,70.3,81.3,51.5,30.0,75.0,60.0,80.0,10.0],[120,0,"Ⅲ",75.5,100.0,100.0,100.0,100.0,100.0,60.0,40.0,10.0,60.0,80.0],[121,0,"Ⅰ",75.8,83.3,83.3,83.3,83.3,83.3,70.0,62.5,60.0,70.0,80.0],[122,0,"Ⅳ",52.9,0.0,75.0,88.8,58.8,31.8,0.0,80.0,70.0,80.0,50.0],[123,0,"Ⅳ",69.2,61.2,85.3,98.2,86.3,81.8,70.0,35.0,80.0,60.0,50.0],[124,0,"Ⅲ",72.4,66.7,89.7,94.5,82.3,84.8,80.0,50.0,30.0,50.0,100.0],[125,0,"Ⅳ",60.7,50.0,70.8,79.7,58.8,44.0,80.0,80.0,40.0,60.0,20.0],[126,0,"Ⅳ",62.3,66.7,58.3,63.0,52.0,62.2,80.0,70.0,50.0,60.0,50.0],[127,2,"Ⅰ",84.9,100.0,95.8,94.5,97.7,90.7,90.0,100.0,60.0,60.0,40.0],[128,0,"Ⅱ",69.8,0.0,87.5,96.3,84.3,40.8,100.0,67.5,80.0,80.0,70.0],[129,2,"Ⅲ",71.5,86.7,85.3,88.8,86.5,83.3,60.0,50.0,60.0,50.0,70.0],[130,0,"Ⅰ",79.5,83.3,83.3,83.3,83.3,83.3,100.0,67.5,80.0,70.0,60.0],[131,0,"Ⅰ",86.9,100.0,100.0,100.0,100.0,100.0,50.0,90.0,90.0,100.0,30.0],[132,0,"Ⅳ",64.2,38.8,83.3,83.3,81.3,77.3,80.0,57.5,60.0,30.0,60.0],[133,0,"Ⅳ",44.5,16.7,60.3,76.0,53.0,39.3,30.0,25.0,40.0,80.0,30.0],[134,0,"Ⅳ",54.9,50.0,70.8,77.8,64.7,56.0,20.0,97.5,70.0,30.0,0.0],[135,0,"Ⅱ",73.5,27.8,83.3,87.0,80.3,69.7,60.0,90.0,70.0,90.0,80.0],[136,1,"Ⅰ",81.7,100.0,100.0,100.0,100.0,100.0,70.0,42.5,90.0,60.0,70.0],[137,0,"Ⅱ",67.1,38.8,73.0,77.8,68.7,62.2,70.0,85.0,60.0,100.0,20.0]];
+const DIMS = [
+  {c:'S1',n:'求知探索',L:'S',m:'主动获取并运用新证据解决临床问题'},
+  {c:'S2',n:'临床担当',L:'S',m:'对用药结果负责，风险情形下主动介入'},
+  {c:'S3',n:'职业操守',L:'S',m:'利益冲突回避、隐私保护、如实记录'},
+  {c:'S4',n:'沟通协同倾向',L:'S',m:'愿意沟通，冲突时寻求共同方案'},
+  {c:'S5',n:'创新改进',L:'S',m:'发现问题并推动改进'},
+  {c:'E1',n:'基础知识',L:'E',m:'药理学、治疗学与指南要点的准确提取'},
+  {c:'E2',n:'实践能力',L:'E',m:'方案评估调整与处方审核的准确性'},
+  {c:'E3',n:'组织协调',L:'E',m:'会诊组织、任务分解与推进'},
+  {c:'E4',n:'沟通实操表现',L:'E',m:'用药交代与会诊表达的清晰度'},
+  {c:'E5',n:'科研能力',L:'E',m:'问题提炼、方法选择、结果解读与撰写'}
+];
+const W = [12,12,9,9,8,11,13,7,11,8];
+const CUT = {s:83.3, e:64.0};
+const QNAME = {'Ⅰ':'双高型','Ⅱ':'实力低调型','Ⅲ':'高估型','Ⅳ':'待激活型'};
+const QCOLOR = {'Ⅰ':'#6F4FA0','Ⅱ':'#BF4B45','Ⅲ':'#D08C4F','Ⅳ':'#4A8A66'};
+const QTINT = {'Ⅰ':'#EDE7F6','Ⅱ':'#F9E4E1','Ⅲ':'#FBF1E7','Ⅳ':'#E6F1E9'};
+const MODULE = {0:'文献检索与循证',1:'疑难病例复盘',2:'用药安全与职业规范',3:'沟通脚本训练',4:'质量改进（QI）项目',
+  5:'理论串讲',6:'案例工作坊',7:'MDT 组织演练',8:'用药教育实操',9:'科研入门'};
+const QADV = {
+  'Ⅰ':{t:'维持并输出',h:'该型两层均高于切点，重点不是继续加压，而是把能力转成可复制的产出。',li:[
+    '承担带教与床边教学，每季度至少完成 2 次案例带教',
+    '参与案例库与院内共识建设，形成可留存的文本产出',
+    '按短板两维选课，优先补组织协调与科研，向“能带队、能产出”过渡']},
+  'Ⅱ':{t:'激活驱动力',h:'能力已被实测证实，短板在自评侧——多半是职业认同不足或成果未被认领。',li:[
+    '关键事件复盘：把过去一年做对的事写下来并对外讲一次',
+    '成果认领：把已完成的审核、患教、会诊整理成可计分的记录',
+    '安排一次院内汇报或小组带教，用外部反馈替代自我怀疑']},
+  'Ⅲ':{t:'校正认知并补硬功',h:'自评高于实测，是四型中最需要客观反馈的一类，也最容易在一年内改变型别。',li:[
+    '处方审核强化：每周固定复核份数，由上级逐份点评',
+    '用药教育实操：录音回听，按“用法—疗程—不良反应—复诊”四要素评分',
+    '引入客观化反馈（计时、命中率、评分表），减少主观自评的锚定']},
+  'Ⅳ':{t:'托底与双线并进',h:'两层均低于切点，需同时补基础与建立信心，单点突击容易反复。',li:[
+    '理论串讲＋床边带教双线并行，先把常见病种的用药路径走熟',
+    '一对一导师，每月一次面对面复盘，目标定小、频次定高',
+    '先攻一个短板维，稳定后再加第二个，避免同时铺开']}
+};
+const IDENT = ['药师','学生','其他'];
+
+/* 科室基线均值（137 人） */
+const BASE = (function(){
+  const s=[0,0,0,0,0], e=[0,0,0,0,0];
+  DB.forEach(r=>{for(let i=0;i<5;i++){s[i]+=r[4+i];e[i]+=r[9+i];}});
+  const n=DB.length||1;
+  return s.map(v=>+(v/n).toFixed(1)).concat(e.map(v=>+(v/n).toFixed(1)));
+})();
+
+/* ================= 题库（演示精简版） ================= */
+const SELF = [
+  {d:0,t:'遇到不熟悉的用药问题，我会去查原始文献或指南原文，而不只依赖教科书和既往经验。'},
+  {d:0,t:'过去半年里，我至少有一次把新查到的证据用到了具体病例的用药方案上。'},
+  {d:0,t:'为了弄清一个有争议的用药问题，我愿意读完一篇系统评价或主要指南的相关章节。'},
+  {d:1,t:'出现用药相关的不良结局时，我会先核查自己环节有没有责任，而不是先解释外部原因。'},
+  {d:1,t:'疑难病例讨论时，我会主动提出用药方案，即使这个方案可能被上级否定。'},
+  {d:1,t:'对高风险管理药物（如抗凝、胰岛素、化疗药），我愿意承担随访和结果追踪的责任。'},
+  {d:2,t:'涉及潜在利益关系（讲课费、顾问、赠药）时，我会主动申报。'},
+  {d:2,t:'我记录和上报的数据与事实一致，即使如实记录对我自己不利。'},
+  {d:2,t:'在患者信息的使用与转述上，我严格遵守隐私边界。'},
+  {d:3,t:'与医师用药意见不一致时，我会主动沟通说明依据，而不是沉默或背后抱怨。'},
+  {d:3,t:'我愿意主动向护士解释给药注意事项，即使这不是我被要求的职责。'},
+  {d:3,t:'发生冲突时，我倾向于先找双方都能接受的方案，而不是判断谁对谁错。'},
+  {d:4,t:'我会把反复出现的工作问题整理成改进方案，而不只是反映问题。'},
+  {d:4,t:'我参与过质量改进或流程优化项目，并有可核查的产出。'},
+  {d:4,t:'我愿意尝试新的工作流程，并在试用后评估效果。'}
+];
+const CASES = [
+  {d:5,t:'65 岁男性，社区获得性肺炎，血肌酐清除率约 28 mL/min，计划用头孢曲松 2 g 每日一次静脉滴注。你的判断是：',
+   o:[['无需调整剂量，按原方案使用',20],['减半为 1 g 每日一次',12],['改为每日一次但延长滴注时间',6]]},
+  {d:6,t:'患者长期口服华法林，INR 稳定在 2.3。今日门诊新开左氧氟沙星 0.5 g 每日一次口服。最应优先处理的是：',
+   o:[['提示相互作用风险，建议换用对 INR 影响小的抗菌药或加强监测',20],['照方发药，嘱患者一周后复查 INR',12],['把华法林减量 1/4 后同时启用',6]]},
+  {d:7,t:'多学科会诊中，三个科室对是否停用某抗菌药意见不一致，会议陷入僵持。作为药学方，你先做的是：',
+   o:[['把三方意见与依据整理成一页对照表，明确分歧点和需要补充的证据',20],['直接给出药学建议并要求当场表决',12],['记录三方意见，会后私下找主诊医师沟通',6]]},
+  {d:8,t:'2 型糖尿病患者拒绝起始胰岛素，担心“打上就停不掉”。你的用药交代首先应：',
+   o:[['先回应顾虑（成瘾、依赖的误解），再说明短期使用的目标与退出条件',20],['直接说明不用的后果，强调医嘱必须执行',12],['改为口服药加量，暂不解释胰岛素',6]]},
+  {d:9,t:'你想回答“某新型口服抗凝药在 80 岁以上患者中的安全性”，最合适的首选设计是：',
+   o:[['基于既有数据库的回顾性队列研究，明确暴露、结局与混杂控制',20],['本院 20 例的病例系列报告',12],['发放问卷调查医师的主观印象',6]]}
+];
+
+/* ================= 工具 ================= */
+const $ = s=>document.querySelector(s);
+const el = (h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild;};
+const fmt = v=>Math.round(v*10)/10;
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800);}
+function LS(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function SS(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function go(h){location.hash=h;}
+
+/* ================= 状态 ================= */
+const ST = {answers:{}, idx:0, result:null};
+
+/* ================= 首页 ================= */
+function pill(x,y,t){
+  return `<g><rect x="${x}" y="${y}" width="112" height="26" rx="13" fill="#FBF4F1" stroke="#F0E1DB"/>
+    <text x="${x+56}" y="${y+17.5}" font-size="11.5" fill="#5B4A46" text-anchor="middle">${t}</text></g>`;
+}
+function viewHome(){
+  const recs = LS('tm_records',[]);
+  const cnt = {'Ⅰ':0,'Ⅱ':0,'Ⅲ':0,'Ⅳ':0};
+  DB.forEach(r=>cnt[r[2]]++);
+  const L = DIMS.slice(0,5).map((d,i)=>pill(68+(i%3)*120, 98+Math.floor(i/3)*34, d.c+' '+d.n)).join('');
+  const R = DIMS.slice(5).map((d,i)=>pill(568+(i%3)*120, 98+Math.floor(i/3)*34, d.c+' '+d.n)).join('');
+  const cell = (x,y,q)=>`<rect x="${x}" y="${y}" width="170" height="120" fill="${QTINT[q]}" stroke="#FFFDFC" stroke-width="2"/>
+    <text x="${x+85}" y="${y+58}" font-size="25" font-weight="700" fill="${QCOLOR[q]}" text-anchor="middle"
+      font-family="'Noto Serif SC',Songti SC,serif">${q}</text>
+    <text x="${x+85}" y="${y+84}" font-size="13" fill="#45443F" text-anchor="middle">${QNAME[q]}</text>
+`;
+  $('#app').innerHTML = `
+  <section class="hero"><div class="heroin">
+    <div class="kick">中国医科大学附属第一医院　药学部　临床药学</div>
+    <h1>临床药师十维能力评价体系</h1>
+    <div class="gline"></div>
+    <p class="hsub">两层十维　·　驱动力与能力并测　·　四型分层培养</p>
+  </div></section>
+
+  <div class="seck"><span class="num">01</span>评价理念<div class="rule"></div></div>
+  <p class="lead">光有能力不够，还要看他愿不愿意用。素养层测“想不想做”，能力层测“能不能做”，
+  两层各自成维、加权合成总分，再按固定切点落进四象限——分型不是贴标签，而是决定先补哪两维。</p>
+  <div class="card concept-card">
+    <svg class="concept" viewBox="0 0 1000 566" role="img" aria-label="两层十维到四型分层培养的理念示意">
+      <defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0,1 L8,4.5 L0,8 Z" fill="#C6ABA4"/></marker></defs>
+
+      <rect x="40" y="20" width="420" height="142" rx="16" fill="#FFFFFF" stroke="#EBDDD8"/>
+      <text x="68" y="52" font-size="12" fill="#9E2E26" letter-spacing="2.4">素养层 · 驱动力</text>
+      <text x="68" y="82" font-size="20" font-weight="700" fill="#2C2B29">想不想做</text>
+      <text x="182" y="81" font-size="11.5" fill="#9C8A86">自评 1—7 级 · 15 题</text>
+      ${L}
+
+      <rect x="540" y="20" width="420" height="142" rx="16" fill="#FFFFFF" stroke="#EBDDD8"/>
+      <text x="568" y="52" font-size="12" fill="#9E2E26" letter-spacing="2.4">能力层 · 实操</text>
+      <text x="568" y="82" font-size="20" font-weight="700" fill="#2C2B29">能不能做</text>
+      <text x="680" y="81" font-size="11.5" fill="#9C8A86">案例实测 · 5 题</text>
+      ${R}
+
+      <path d="M250 168 C310 192 400 198 470 200" stroke="#C6ABA4" fill="none" marker-end="url(#arw)"/>
+      <path d="M750 168 C690 192 600 198 530 200" stroke="#C6ABA4" fill="none" marker-end="url(#arw)"/>
+
+      <rect x="330" y="204" width="340" height="240" fill="none" stroke="#F0E3DE"/>
+      ${cell(330,204,'Ⅱ')}${cell(500,204,'Ⅰ')}${cell(330,324,'Ⅳ')}${cell(500,324,'Ⅲ')}
+      <text x="330" y="474" font-size="11.5" fill="#8A7C78">横轴　驱动力　·　纵轴　能力</text>
+      <text x="670" y="474" font-size="11" fill="#A6958F" text-anchor="end">切点 S 83.3 · E 64.0</text>
+
+      <path d="M500 448 L500 486" stroke="#C6ABA4" marker-end="url(#arw)"/>
+      <rect x="230" y="492" width="540" height="58" rx="14" fill="#7A231E"/>
+      <text x="500" y="517" font-size="14.5" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.2">分层培养　按型定模块与学时</text>
+      <text x="500" y="536" font-size="11.5" fill="#F0D6CE" text-anchor="middle">12 个月后复评，未达标者保留短板模块回到分型</text>
+    </svg>
+  <div class="cm">
+    <div class="cmrow">
+      <div class="cmbox">
+        <span class="k">素养层 · 驱动力</span><b>想不想做</b><em>自评 1—7 级 · 15 题</em>
+        <div class="chips">${DIMS.slice(0,5).map(d=>`<span>${d.c} ${d.n}</span>`).join('')}</div>
+      </div>
+      <div class="cmbox">
+        <span class="k">能力层 · 实操</span><b>能不能做</b><em>案例实测 · 5 题</em>
+        <div class="chips">${DIMS.slice(5).map(d=>`<span>${d.c} ${d.n}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="cmarrow">两层合成十维，加权得总分</div>
+    <div class="cmatrix">
+      ${['Ⅱ','Ⅰ','Ⅳ','Ⅲ'].map(q=>`<div class="cq" style="background:${QTINT[q]};color:${QCOLOR[q]}">
+        <b>${q}</b><span>${QNAME[q]}</span></div>`).join('')}
+    </div>
+    <div class="cmarrow">按型定模块与学时，12 个月复评再分型</div>
+    <div class="cbar">分层培养</div>
+  </div>
+  </div>
+
+  <div class="seck"><span class="num">02</span>两个入口<div class="rule"></div></div>
+  <div class="grid g2">
+    <div class="entry" data-go="#/p/login">
+      <h3>个人入口</h3>
+      <div class="muted small">注册或登录后开始自评，完成后即时出十维得分与所属型别。</div>
+      <ul><li>素养层 15 题（1—7 级自评）</li><li>能力层 5 题案例（单选，按得分点计分）</li><li>结果含十维条形、分型、短板两维与建议</li></ul>
+      <div class="row" style="margin-top:18px"><span class="btn sm">进入个人入口</span>
+        <span class="go">→</span></div>
+    </div>
+    <div class="entry" data-go="#/d/login">
+      <h3>科室入口</h3>
+      <div class="muted small">科室注册后需上级授权，授权通过生成二维码，发给本科室药师与学生扫码作答。</div>
+      <ul><li>扫码即答，或下载问卷星导入版问卷发给科室</li><li>问卷星结果（xlsx/csv）可回传，自动计分分型</li><li>回收后自动生成四象限分类培养图，每象限给出干预重点与人员清单</li></ul>
+      <div class="row" style="margin-top:18px"><span class="btn sm ghost">进入科室入口</span>
+        <span class="go">→</span></div>
+    </div>
+  </div>
+  ${recs.length?`<div class="seck"><span class="num">03</span>我的测评记录<div class="rule"></div></div>
+  <div class="card tight">
+    <table class="tb"><tr><th>时间</th><th class="num">加权总分</th><th>型别</th><th></th></tr>
+    ${recs.slice().reverse().slice(0,4).map((r,i)=>`<tr><td>${esc(r.t)}</td><td class="num">${r.total}</td>
+      <td><span class="tag" style="background:${QTINT[r.q]};color:${QCOLOR[r.q]}">${r.q} ${QNAME[r.q]}</span></td>
+      <td><a data-open="${recs.length-1-i}">查看</a></td></tr>`).join('')}</table>
+  </div>`:''}
+  <div class="note" style="margin-top:26px">数据说明：个人入口的作答与成绩保存在本机浏览器，换设备不互通；
+  科室端的 137 条记录为课题组基线脱敏数据（编号 P001—P137），用于呈现真实分布；正式部署接入院内数据库与账号体系。</div>`;
+  $('#app').querySelectorAll('[data-open]').forEach(a=>a.onclick=()=>{
+    const r=LS('tm_records',[])[+a.dataset.open]; ST.result=r; go('#/p/result');});
+}
+
+/* ================= 个人：登录 ================= */
+function viewPLogin(){
+  const users = LS('tm_users',{});
+  $('#app').innerHTML = `
+  <h2 style="margin-top:34px">个人入口</h2>
+  <p class="lead">演示版在本机保存账号，仅用于走通流程；正式版对接院内工号或统一身份认证。</p>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>注册</h3>
+      <label class="f">工号 / 学号</label><input id="ru" type="text" placeholder="如 20260101">
+      <label class="f">姓名</label><input id="rn" type="text" placeholder="用于本人识别，科室端默认不显示">
+      <label class="f">身份</label><select id="ri"><option>药师</option><option>学生</option><option>其他</option></select>
+      <label class="f">设置密码</label><input id="rp" type="password" placeholder="至少 4 位">
+      <div style="margin-top:18px"><button class="btn" id="doReg">注册并开始测评</button></div>
+    </div>
+    <div class="card">
+      <h3>登录</h3>
+      <label class="f">工号 / 学号</label><input id="lu" type="text" placeholder="已注册的账号">
+      <label class="f">密码</label><input id="lp" type="password" placeholder="密码">
+      <div style="margin-top:18px"><button class="btn ghost" id="doLogin">登录</button></div>
+      <div class="hr"></div>
+      <div class="small muted">本机已注册：${Object.keys(users).length? Object.keys(users).map(k=>esc(users[k].name||k)).join('、') : '暂无'}</div>
+    </div>
+  </div>`;
+  const reg = ()=>{
+    const u=$('#ru').value.trim(), n=$('#rn').value.trim(), p=$('#rp').value, id=$('#ri').value;
+    if(!u||!p){toast('工号与密码不能为空');return;}
+    if(users[u]){toast('该工号已注册，请直接登录');return;}
+    users[u]={name:n||u,pw:p,ident:id}; SS('tm_users',users);
+    LS('tm_users',{});
+    SS('tm_user',{u,name:n||u,ident:id});
+    toast('注册成功，开始测评'); setTimeout(()=>go('#/p/quiz'),260);
+  };
+  const login = ()=>{
+    const u=$('#lu').value.trim(), p=$('#lp').value, rec=users[u];
+    if(!rec||rec.pw!==p){toast('账号或密码不正确');return;}
+    SS('tm_user',{u,name:rec.name,ident:rec.ident});
+    toast('登录成功'); setTimeout(()=>go('#/p/quiz'),220);
+  };
+  $('#doReg').onclick=reg; $('#doLogin').onclick=login;
+}
+
+/* ================= 个人：答题 ================= */
+function viewQuiz(){
+  const u = LS('tm_user',null);
+  if(!u){go('#/p/login');return;}
+  const total = SELF.length + CASES.length;
+  if(ST.idx>=total){ finishQuiz(); return; }
+  const i = ST.idx;
+  let body='';
+  if(i<SELF.length){
+    const q=SELF[i];
+    const v=ST.answers['s'+i];
+    body = `<div class="qnum">驱动力自评 ${i+1} / ${SELF.length}　·　${DIMS[q.d].c} ${DIMS[q.d].n}</div>
+      <div class="qtext">${esc(q.t)}</div>
+      <div class="scale">${[1,2,3,4,5,6,7].map(n=>`<button data-v="${n}" class="${v===n?'on':''}">${n}</button>`).join('')}</div>
+      <div class="scaleax"><span>1 完全不符合</span><span>7 完全符合</span></div>`;
+  }else{
+    const k=i-SELF.length, q=CASES[k], v=ST.answers['c'+k];
+    body = `<div class="qnum">能力层案例 ${k+1} / ${CASES.length}　·　${DIMS[q.d].c} ${DIMS[q.d].n}</div>
+      <div class="vignette">${esc(q.t)}</div>
+      ${q.o.map((o,j)=>`<button class="opt ${v===j?'on':''}" data-o="${j}">${String.fromCharCode(65+j)}　${esc(o[0])}</button>`).join('')}`;
+  }
+  $('#app').innerHTML = `
+  <div class="row" style="margin-top:26px"><span class="tag">${esc(u.name)}</span>
+    <span class="small muted">${esc(u.ident)}</span><div class="sp"></div>
+    <span class="small muted">${i+1} / ${total}</span></div>
+  <div class="pbar"><i style="width:${(i/total*100).toFixed(1)}%"></i></div>
+  <div class="card">${body}</div>
+  <div class="row"><button class="btn ghost sm" id="prev">上一题</button><div class="sp"></div>
+    <span class="small muted">答案自动保存</span></div>`;
+  const pick = (v)=>{
+    if(i<SELF.length) ST.answers['s'+i]=v; else ST.answers['c'+(i-SELF.length)]=v;
+    ST.idx=i+1; viewQuiz();
+  };
+  $('#app').querySelectorAll('.scale button').forEach(b=>b.onclick=()=>pick(+b.dataset.v));
+  $('#app').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.o));
+  $('#prev').onclick=()=>{ST.idx=Math.max(0,i-1);viewQuiz();};
+}
+
+function finishQuiz(){
+  const u = LS('tm_user',null);
+  const sc = new Array(10).fill(0);
+  for(let d=0;d<5;d++){
+    const idx=[0,1,2].map(j=>ST.answers['s'+(d*3+j)]).filter(v=>v!=null);
+    const mean = idx.length? idx.reduce((a,b)=>a+b,0)/idx.length : 1;
+    sc[d] = (mean-1)/6*100;
+  }
+  for(let k=0;k<5;k++){
+    const j = ST.answers['c'+k];
+    const pts = j==null?0:CASES[k].o[j][1];
+    sc[5+k] = pts/20*100;
+  }
+  const S = sc.slice(0,5).reduce((a,b)=>a+b,0)/5;
+  const E = sc.slice(5,10).reduce((a,b)=>a+b,0)/5;
+  const total = sc.reduce((a,v,i)=>a+v*W[i],0)/100;
+  const q = (S>=CUT.s && E>=CUT.e)?'Ⅰ':(S<CUT.s && E>=CUT.e)?'Ⅱ':(S>=CUT.s && E<CUT.e)?'Ⅲ':'Ⅳ';
+  const order = sc.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v);
+  const short = [order[0].i, order[1].i];
+  const res = {user:u.name, ident:u.ident, sc:sc.map(fmt), S:fmt(S), E:fmt(E), total:fmt(total), q,
+    short:short, t:new Date().toLocaleString('zh-CN',{hour12:false}), idx:null};
+  const recs = LS('tm_records',[]); recs.push(res); SS('tm_records',recs);
+  ST.result = res; ST.answers={}; ST.idx=0;
+  go('#/p/result');
+}
+
+/* ================= 个人：结果 ================= */
+function viewResult(){
+  const r = ST.result;
+  if(!r){ $('#app').innerHTML=`<div class="card" style="margin-top:34px"><p>还没有测评结果。</p>
+    <a class="btn sm" data-go="#/p/login">去测评</a></div>`; return; }
+  const rank = DB.filter(x=>x[3]<r.total).length;
+  const pct = Math.round(rank/DB.length*100);
+  const adv = QADV[r.q];
+  const shortNames = r.short.map(i=>`${DIMS[i].c} ${DIMS[i].n}`).join('、');
+  $('#app').innerHTML = `
+  <div class="row" style="margin-top:26px"><h2 style="margin:0">测评结果</h2><div class="sp"></div>
+    <span class="small muted">${esc(r.t)}　${esc(r.user)}</span></div>
+  <div class="card">
+    <div class="grid g2">
+      <div>
+        <div class="score"><b>${r.total}</b><i>加权总分 / 100</i></div>
+        <div class="small muted" style="margin-top:6px">高于基线库 ${pct}% 的人；加权口径按德尔菲权重（12/12/9/9/8/11/13/7/11/8）。</div>
+        <div style="margin-top:16px"><span class="badge" style="background:${QTINT[r.q]};color:${QCOLOR[r.q]}">
+          ${r.q}　${QNAME[r.q]}</span></div>
+        <dl class="kv" style="margin-top:16px">
+          <dt>素养层均值</dt><dd>${r.S}　<span class="muted small">切点 ${CUT.s}</span></dd>
+          <dt>能力层均值</dt><dd>${r.E}　<span class="muted small">切点 ${CUT.e}</span></dd>
+          <dt>短板两维</dt><dd>${shortNames}</dd>
+        </dl>
+      </div>
+      <div id="barsBox"></div>
+    </div>
+    <div class="hr"></div>
+    <div class="row wrapf small muted"><span>竖线为课题组 137 人基线均值</span><span>·</span>
+      <span>素养层浅色、能力层深色</span></div>
+  </div>
+  <div class="adv">
+    <h4 style="color:${QCOLOR[r.q]}">${r.q} ${QNAME[r.q]}　培养重点：${adv.t}</h4>
+    <div class="small" style="color:#3A5348">${adv.h}</div>
+    <ul>${adv.li.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="small muted" style="margin-top:10px">建议优先进入模块：${MODULE[r.short[0]]}、${MODULE[r.short[1]]}（按短板两维匹配）</div>
+  </div>
+  <div class="row" style="margin-top:18px"><a class="btn ghost sm" data-go="#/p/quiz">再测一次</a>
+    <a class="btn sm" data-go="#/">返回首页</a></div>
+  <div class="note">演示版能力层为每维 1 题（正式版每维 5 题案例卷），总分与分型会偏向中间区；正式测评需完整卷面。</div>`;
+  $('#barsBox').innerHTML = `<div class="sechead">素养层 S1—S5</div>
+    ${DIMS.slice(0,5).map((d,i)=>barHtml(d,i,r)).join('')}
+    <div class="sechead" style="margin-top:14px">能力层 E1—E5</div>
+    ${DIMS.slice(5).map((d,i)=>barHtml(d,i+5,r)).join('')}`;
+}
+
+function barHtml(d,i,r){
+  return `<div class="bar ${d.L==='E'?'e':''}"><div class="lab">${d.c} ${d.n}</div>
+    <div class="track"><div class="fill" style="width:${Math.max(1.5,r.sc[i])}%"></div>
+    <div class="mark" style="left:${BASE[i]}%" title="科室基线 ${BASE[i]}"></div></div>
+    <div class="val">${r.sc[i].toFixed(1)}</div></div>`;
+}
+
+/* ================= 科室：登录 / 授权 ================= */
+function viewDLogin(){
+  const d = LS('tm_dept',null);
+  if(d){ go(d.auth?'#/d/panel':'#/d/wait'); return; }
+  $('#app').innerHTML = `
+  <h2 style="margin-top:34px">科室入口</h2>
+  <p class="lead">科室注册后处于“待授权”状态，由课题负责人（院级管理员）核验后开通，开通时生成科室码与二维码。</p>
+  <div class="card" style="max-width:560px">
+    <label class="f">科室名称</label><input id="dn" type="text" placeholder="如 药学部临床药学室">
+    <label class="f">所在医院</label><input id="dh" type="text" placeholder="如 中国医科大学附属第一医院">
+    <label class="f">联系人</label><input id="dc" type="text" placeholder="科室负责人姓名">
+    <label class="f">联系电话</label><input id="dt" type="tel" placeholder="用于授权核验，不对外展示">
+    <div style="margin-top:18px"><button class="btn" id="doReg">提交注册申请</button></div>
+    <div class="small muted" style="margin-top:12px">申请提交后不可自行开通；演示版提供“模拟授权”按钮以走通后续流程。</div>
+  </div>`;
+  $('#doReg').onclick=()=>{
+    const n=$('#dn').value.trim(), h=$('#dh').value.trim(), c=$('#dc').value.trim(), t=$('#dt').value.trim();
+    if(!n||!c){toast('科室名称与联系人不能为空');return;}
+    const code = 'KS-'+Math.random().toString(36).slice(2,7).toUpperCase();
+    SS('tm_dept',{name:n,hosp:h,contact:c,tel:t,code,auth:false,created:new Date().toLocaleString('zh-CN',{hour12:false})});
+    go('#/d/wait');
+  };
+}
+function viewDWait(){
+  const d = LS('tm_dept',null);
+  if(!d){go('#/d/login');return;}
+  if(d.auth){go('#/d/panel');return;}
+  $('#app').innerHTML = `
+  <h2 style="margin-top:34px">等待授权</h2>
+  <div class="card">
+    <div class="row wrapf"><span class="tag warn">待授权</span><div class="sp"></div>
+      <span class="small muted">申请时间 ${esc(d.created)}</span></div>
+    <dl class="kv" style="margin-top:16px">
+      <dt>科室</dt><dd>${esc(d.name)}</dd>
+      <dt>医院</dt><dd>${esc(d.hosp)||'—'}</dd>
+      <dt>联系人</dt><dd>${esc(d.contact)}</dd>
+      <dt>拟发码</dt><dd><code class="inline">${esc(d.code)}</code></dd>
+    </dl>
+    <div class="note">授权通过前，科室码不能用于发放，已发出的二维码一律失效。授权动作留痕：谁在何时为哪个科室开通，均写入审计日志。</div>
+    <button class="btn ghost sm" id="mock">模拟管理员授权（演示）</button>
+  </div>`;
+  $('#mock').onclick=()=>{
+    d.auth=true; d.authBy='赵春阳（院级管理员）'; d.authAt=new Date().toLocaleString('zh-CN',{hour12:false});
+    SS('tm_dept',d); toast('授权通过'); setTimeout(()=>go('#/d/panel'),240);
+  };
+}
+
+/* ================= 科室：面板 ================= */
+function viewDPanel(){
+  const d = LS('tm_dept',null);
+  if(!d){go('#/d/login');return;}
+  if(!d.auth){go('#/d/wait');return;}
+  const flt = ST.dfilter||'all';
+  const rows = DB.filter(r=> flt==='all'? true : (flt==='p'? r[1]===0 : r[1]===1))
+    .slice().sort((a,b)=>b[3]-a[3]);
+  const n = rows.length;
+  const counts = {'Ⅰ':0,'Ⅱ':0,'Ⅲ':0,'Ⅳ':0};
+  rows.forEach(r=>counts[r[2]]++);
+  const base = (location.protocol==='file:') ? '' : (location.origin+location.pathname);
+  const link = base+'#/s/'+d.code;
+  $('#app').innerHTML = `
+  <div class="row" style="margin-top:26px"><h2 style="margin:0">科室面板</h2><div class="sp"></div>
+    <span class="tag">已授权</span></div>
+  <div class="card tight"><div class="row wrapf small">
+    <span><b>${esc(d.name)}</b></span><span class="muted">${esc(d.hosp)||''}</span>
+    <div class="sp"></div><span class="muted">授权人 ${esc(d.authBy||'—')}　${esc(d.authAt||'')}</span></div></div>
+
+  <h3>发放</h3>
+  <div class="card"><div class="qrbox">
+    <div class="qr" id="qrbox"></div>
+    <div style="flex:1;min-width:260px">
+      <div class="small muted">科室码</div>
+      <div style="font-size:20px;font-weight:700;letter-spacing:1px;margin:2px 0 12px">${esc(d.code)}</div>
+      <div class="small muted">答题链接（扫码或点开即答，随机分 A / B 卷）</div>
+      <div style="margin:6px 0 12px"><code class="inline">${esc(link||('#/s/'+d.code))}</code></div>
+      <div class="row wrapf"><button class="btn sm ghost" id="copy">复制链接</button>
+        <button class="btn sm ghost" id="regen">重新生成二维码</button>
+        <span class="small muted">有效期 7 天，可随时作废</span></div>
+    </div>
+  </div></div>
+
+  <h3>问卷星发放与回收</h3>
+  <div class="card">
+    <div class="grid g2">
+      <div>
+        <div class="small muted">① 发给科室用</div>
+        <h3 style="margin:4px 0 8px">下载问卷（问卷星导入版）</h3>
+        <p class="small muted" style="margin-bottom:12px">共 22 题：15 题素养自评（1—7 级单选）＋5 题案例单选，题号连续固定。
+        可直接复制粘贴到问卷星「文本导入」，也可下载 .txt 上传导入。题号与选项顺序请勿改动，否则回传分析会对不上位。</p>
+        <div class="row wrapf"><button class="btn sm" id="dlq">下载 .txt 问卷</button>
+          <button class="btn sm ghost" id="cpq">复制全文</button></div>
+      </div>
+      <div>
+        <div class="small muted">② 收回来看结果</div>
+        <h3 style="margin:4px 0 8px">上传问卷星导出结果</h3>
+        <p class="small muted" style="margin-bottom:12px">支持问卷星导出的 .xlsx / .csv（默认按“选项文本”导出即可，无需改表头）。
+        系统按题号自动对位 10 个维度，现场计分、分型，出四象限与短板集中度。</p>
+        <input type="file" id="upf" accept=".xlsx,.xls,.csv">
+        <div class="small muted" style="margin-top:6px">文件只在本机浏览器内解析，不上传服务器；含姓名列也可直接传，页面不展示姓名。</div>
+      </div>
+    </div>
+  </div>
+  <div id="upres"></div>
+
+  <h3>回收概览</h3>
+  <div class="card tight">
+    <div class="row wrapf" style="gap:26px">
+      <div><div class="small muted">已完成</div><div style="font-size:26px;font-weight:700">${n}</div></div>
+      <div><div class="small muted">药师</div><div style="font-size:26px;font-weight:700">${DB.filter(r=>r[1]===0).length}</div></div>
+      <div><div class="small muted">学生</div><div style="font-size:26px;font-weight:700">${DB.filter(r=>r[1]===1).length}</div></div>
+      <div><div class="small muted">其他</div><div style="font-size:26px;font-weight:700">${DB.filter(r=>r[1]===2).length}</div></div>
+      <div class="sp"></div>
+      <div class="row wrapf"><button class="btn sm ${flt==='all'?'':'ghost'}" data-flt="all">全部</button>
+        <button class="btn sm ${flt==='p'?'':'ghost'}" data-flt="p">药师</button>
+        <button class="btn sm ${flt==='s'?'':'ghost'}" data-flt="s">学生</button></div>
+    </div>
+    <div class="small muted" style="margin-top:10px">137 条为课题组基线脱敏记录（编号 P001—P137），科室端默认不显示姓名。</div>
+  </div>
+
+  <h3>四象限分类培养图</h3>
+  <div class="card">
+    ${quadSVG(rows)}
+    <div class="lgd">
+      ${['Ⅰ','Ⅱ','Ⅲ','Ⅳ'].map(q=>`<span><i style="background:${QCOLOR[q]}"></i>${q} ${QNAME[q]}　${counts[q]} 人（${(counts[q]/n*100).toFixed(1)}%）</span>`).join('')}
+      <span style="margin-left:auto">切点 S=${CUT.s} · E=${CUT.e}（基线中位数，前后固定）</span>
+    </div>
+    <div class="small muted" style="margin-top:8px">点击任一象限查看干预重点与该象限名单。</div>
+  </div>
+  <div id="qdetail"></div>
+
+  <h3>明细与导出</h3>
+  <div class="card tight" style="overflow:auto">
+    <table class="tb"><tr><th>编号</th><th>身份</th><th class="num">加权总分</th><th class="num">S 层</th><th class="num">E 层</th>
+      <th>型别</th><th>短板两维</th></tr>
+      ${rows.slice(0,12).map((r,i)=>{
+        const sc=r.slice(4);
+        const ord=sc.map((v,j)=>({v,j})).sort((a,b)=>a.v-b.v).slice(0,2).map(x=>DIMS[x.j].n).join('、');
+        return `<tr><td>P${String(r[0]).padStart(3,'0')}</td><td>${IDENT[r[1]]}</td>
+          <td class="num">${r[3]}</td><td class="num">${(sc.slice(0,5).reduce((a,b)=>a+b,0)/5).toFixed(1)}</td>
+          <td class="num">${(sc.slice(5).reduce((a,b)=>a+b,0)/5).toFixed(1)}</td>
+          <td><span class="tag" style="background:${QTINT[r[2]]};color:${QCOLOR[r[2]]}">${r[2]}</span></td>
+          <td class="muted">${ord}</td></tr>`;}).join('')}
+    </table>
+    <div class="row" style="margin-top:12px"><span class="small muted">按总分降序，仅显示前 12 条</span><div class="sp"></div>
+      <button class="btn sm ghost" id="csv">导出全部 CSV</button></div>
+  </div>
+  <div class="note"><b>隐私设计</b>：科室端默认只给编号与分布，姓名仅本人可见；如开启实名，需本人勾选同意。理由是评价一旦与考核绑定，自评会向高分偏移，高估型将无法识别。</div>`;
+
+  renderQR($('#qrbox'), link);
+  $('#copy').onclick=()=>{navigator.clipboard?.writeText(link).then(()=>toast('已复制链接'),()=>toast('复制失败，请手动选择'));};
+  $('#regen').onclick=()=>{toast('演示环境不重置；正式版将吊销旧码并生成新码');};
+  $('#dlq').onclick=()=>{
+    const t=qstarText();
+    const b=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(b);
+    a.download='临床药师十维能力评价问卷_问卷星导入.txt'; a.click(); URL.revokeObjectURL(a.href);
+    toast('已下载问卷文本');
+  };
+  $('#cpq').onclick=()=>{
+    const t=qstarText();
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>toast('全文已复制'),()=>toast('复制失败，请用下载'));
+    else toast('当前浏览器不支持复制，请用下载');
+  };
+  $('#upf').onchange=handleUpload;
+  $('#app').querySelectorAll('[data-flt]').forEach(b=>b.onclick=()=>{ST.dfilter=b.dataset.flt;viewDPanel();});
+  $('#app').querySelectorAll('[data-q]').forEach(g=>g.onclick=()=>showQDetail(g.dataset.q, rows, counts, n));
+  $('#csv').onclick=()=>exportCSV(rows);
+}
+
+/* ---------- 问卷星：题库结构 / 生成 / 解析 / 分析 ---------- */
+const SELF_LAB=['完全不符合','比较不符合','有点不符合','说不清','有点符合','比较符合','完全符合'];
+const QS=(function(){
+  const arr=[]; let n=0;
+  arr.push({n:++n,t:'id',text:'您的编号（请填写科室发放的编号，如 A012；无编号可留空，系统自动编号）'});
+  arr.push({n:++n,t:'ident',text:'您的身份'});
+  SELF.forEach((it,i)=>arr.push({n:++n,t:'self',d:it.d,k:i%3,text:it.t}));
+  CASES.forEach((c,i)=>arr.push({n:++n,t:'case',d:c.d,k:i,text:c.t}));
+  return arr;
+})();
+
+function qstarText(){
+  const L=[];
+  L.push('临床药师十维能力评价问卷（科室发放版）');
+  L.push('[说明]本问卷用于科室能力基线测评，约需 8 分钟。素养层 15 题请在 1（完全不符合）—7（完全符合）中选择，凭第一反应作答；'
+    +'能力层 5 题为案例单选，请选最接近你实际做法的一项，不必挑“标准答案”。结果仅本人可见，科室端只呈现编号与总体分布。');
+  QS.forEach(q=>{
+    L.push((q.t==='id'?'[填空题]':'[单选题]')+q.n+'、'+q.text);
+    if(q.t==='ident') ['药师','学生','其他'].forEach((t,i)=>L.push(String.fromCharCode(65+i)+'、'+t));
+    if(q.t==='self')  SELF_LAB.forEach((t,i)=>L.push(String.fromCharCode(65+i)+'、'+(i+1)+'　'+t));
+    if(q.t==='case')  CASES[q.k].o.forEach((o,i)=>L.push(String.fromCharCode(65+i)+'、'+o[0]));
+  });
+  return L.join('\n');
+}
+
+function parseCSV(text){
+  const rows=[]; let row=[], cur='', q=false;
+  text=String(text).replace(/^\ufeff/,'');
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c;
+    }else if(c==='"'){ q=true; }
+    else if(c===','){ row.push(cur); cur=''; }
+    else if(c==='\n'){ row.push(cur); rows.push(row); row=[]; cur=''; }
+    else if(c==='\r'){ /* skip */ }
+    else cur+=c;
+  }
+  if(cur!==''||row.length){ row.push(cur); rows.push(row); }
+  return rows;
+}
+
+function parseScale(v){
+  const s=String(v==null?'':v).trim();
+  if(!s) return null;
+  let m=s.match(/^([1-7])(?!\d)/); if(m) return +m[1];
+  m=s.match(/^([A-Ga-g])(?![A-Za-z])/); if(m) return 'ABCDEFG'.indexOf(m[1].toUpperCase())+1;
+  const idx=SELF_LAB.findIndex(t=>s.indexOf(t)>=0); if(idx>=0) return idx+1;
+  m=s.match(/([1-7])/); if(m) return +m[1];
+  return null;
+}
+function parseCase(v,c){
+  const s=String(v==null?'':v).trim();
+  if(!s) return null;
+  let m=s.match(/^([A-Ca-c])(?![A-Za-z])/); if(m) return 'ABC'.indexOf(m[1].toUpperCase());
+  for(let j=0;j<c.o.length;j++){ if(s.indexOf(c.o[j][0].slice(0,8))>=0) return j; }
+  m=s.match(/^([1-3])$/); if(m) return +m[1]-1;
+  return null;
+}
+function cronbach(items){
+  if(!items.length||!items[0].length||items[0].length<2) return null;
+  const k=items[0].length;
+  let sumVar=0;
+  for(let j=0;j<k;j++){
+    const col=items.map(x=>x[j]); const m=col.reduce((a,b)=>a+b,0)/col.length;
+    sumVar+=col.reduce((a,b)=>a+(b-m)*(b-m),0)/col.length;
+  }
+  const sums=items.map(x=>x.reduce((a,b)=>a+b,0));
+  const m=sums.reduce((a,b)=>a+b,0)/sums.length;
+  const tv=sums.reduce((a,b)=>a+(b-m)*(b-m),0)/sums.length;
+  if(tv<=0) return null;
+  return (k/(k-1))*(1-sumVar/tv);
+}
+
+function analyzeRows(matrix){
+  const head=(matrix&&matrix[0])||[];
+  const col={};
+  head.forEach((h,ci)=>{
+    const m=String(h==null?'':h).trim().match(/^(\d+)\s*[、.．]/);
+    if(m){ const q=QS.find(x=>x.n===+m[1]); if(q&&col[q.n]==null) col[q.n]=ci; }
+  });
+  const rows=[], selfM=[]; let skipped=0;
+  for(let i=1;i<matrix.length;i++){
+    const r=matrix[i]; if(!r) continue;
+    if(r.every(v=>String(v==null?'':v).trim()==='')) continue;
+    const get=n=> col[n]==null ? '' : String(r[col[n]]==null?'':r[col[n]]).trim();
+    const selfv=[[],[],[],[],[]]; const casev=[]; let bad=false;
+    QS.forEach(q=>{
+      if(q.t==='self'){ const v=parseScale(get(q.n)); if(v==null) bad=true; else selfv[q.d].push(v); }
+      else if(q.t==='case'){ const j=parseCase(get(q.n),CASES[q.k]); if(j==null) bad=true; else casev.push(j); }
+    });
+    if(bad||selfv.some(a=>a.length!==3)){ skipped++; continue; }
+    const sc=new Array(10).fill(0);
+    for(let d=0;d<5;d++){ const a=selfv[d]; sc[d]=(a.reduce((x,y)=>x+y,0)/a.length-1)/6*100; }
+    for(let k=0;k<5;k++){ sc[5+k]=CASES[k].o[casev[k]][1]/20*100; }
+    selfM.push([].concat.apply([],selfv));
+    const S=sc.slice(0,5).reduce((a,b)=>a+b,0)/5, E=sc.slice(5).reduce((a,b)=>a+b,0)/5;
+    const total=sc.reduce((a,v,i)=>a+v*W[i],0)/100;
+    const qt=(S>=CUT.s&&E>=CUT.e)?'Ⅰ':(S<CUT.s&&E>=CUT.e)?'Ⅱ':(S>=CUT.s&&E<CUT.e)?'Ⅲ':'Ⅳ';
+    const idt=get(2); const ic=/学生/.test(idt)?1:(/药师/.test(idt)?0:2);
+    const lab=get(1)||('U'+String(rows.length+1).padStart(3,'0'));
+    rows.push([rows.length+1, ic, qt, Math.round(total*10)/10].concat(sc.map(v=>Math.round(v*10)/10),[lab]));
+  }
+  const counts={'Ⅰ':0,'Ⅱ':0,'Ⅲ':0,'Ⅳ':0}; rows.forEach(r=>counts[r[2]]++);
+  const means=new Array(10).fill(0);
+  rows.forEach(r=>{ for(let j=0;j<10;j++) means[j]+=r[4+j]; });
+  for(let j=0;j<10;j++) means[j]=rows.length?Math.round(means[j]/rows.length*10)/10:0;
+  return {rows, n:rows.length, counts, means, alpha:cronbach(selfM), skipped, matched:Object.keys(col).length};
+}
+
+function loadXLSX(){
+  if(window.XLSX) return Promise.resolve();
+  return new Promise((res,rej)=>{
+    const sc=document.createElement('script');
+    sc.src='https://fastly.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+    sc.onload=()=>res();
+    sc.onerror=()=>rej(new Error('Excel 解析库加载失败，请把结果另存为 CSV 再上传'));
+    document.head.appendChild(sc);
+  });
+}
+
+async function handleUpload(e){
+  const f=e.target.files&&e.target.files[0]; if(!f) return;
+  toast('正在解析 '+f.name);
+  try{
+    let matrix;
+    if(/\.csv$/i.test(f.name)) matrix=parseCSV(await f.text());
+    else {
+      await loadXLSX();
+      const buf=await f.arrayBuffer();
+      const wb=XLSX.read(new Uint8Array(buf),{type:'array'});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      matrix=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+    }
+    const res=analyzeRows(matrix);
+    if(!res.matched){ toast('表头没有识别到题号，请确认是问卷星导出的答卷文件'); return; }
+    if(!res.n){ toast('未识别到完整答卷（'+res.matched+' 列已对位），请检查作答是否完整'); return; }
+    ST.upload=res; renderUpload(res);
+    toast('解析完成：有效 '+res.n+' 份');
+  }catch(err){ toast('解析失败：'+(err.message||'文件格式不支持')); }
+}
+
+function renderUpload(res){
+  const rows=res.rows.slice().sort((a,b)=>b[3]-a[3]);
+  const cnt=new Array(10).fill(0);
+  res.rows.forEach(r=>{
+    r.slice(4,14).map((v,j)=>({v,j})).sort((a,b)=>a.v-b.v).slice(0,2).forEach(x=>cnt[x.j]++);
+  });
+  const top3=cnt.map((c,i)=>({c,i})).filter(x=>x.c>0).sort((a,b)=>b.c-a.c).slice(0,3)
+    .map(x=>DIMS[x.i].n+' '+x.c+' 人').join('、');
+  const box=$('#upres');
+  if(!box) return;
+  box.innerHTML=`
+  <div class="card">
+    <div class="row wrapf"><h3 style="margin:0">上传分析结果</h3><div class="sp"></div>
+      <span class="tag">有效答卷 ${res.n} 份</span>
+      <span class="tag gray">已对位 ${res.matched} 题</span>
+      ${res.alpha!=null?`<span class="tag gray">素养层 α = ${res.alpha.toFixed(3)}</span>`:''}
+      <button class="btn sm ghost" id="expup">导出分析结果 CSV</button></div>
+    ${res.skipped?`<div class="small muted" style="margin-top:6px">另有 ${res.skipped} 份因关键题缺失或不完整被跳过，不计入统计。</div>`:''}
+    <div class="grid g2" style="margin-top:14px">
+      <div>
+        <div class="sechead">四型分布</div>
+        <table class="tb"><tr><th>型别</th><th class="num">人数</th><th class="num">占比</th><th>培养重点</th></tr>
+        ${['Ⅰ','Ⅱ','Ⅲ','Ⅳ'].map(q=>`<tr><td><span class="tag" style="background:${QTINT[q]};color:${QCOLOR[q]}">${q} ${QNAME[q]}</span></td>
+          <td class="num">${res.counts[q]}</td><td class="num">${(res.counts[q]/res.n*100).toFixed(1)}%</td>
+          <td class="small muted">${QADV[q].t}</td></tr>`).join('')}</table>
+        <div class="small" style="margin-top:10px"><b>短板最集中</b>：${top3||'—'}</div>
+        <div class="small muted" style="margin-top:6px">切点沿用基线中位数 S=${CUT.s} · E=${CUT.e}，与院内基线可直接比较。</div>
+      </div>
+      <div id="upbars"></div>
+    </div>
+    <div style="margin-top:10px">${quadSVG(res.rows)}</div>
+    <div class="lgd">${['Ⅰ','Ⅱ','Ⅲ','Ⅳ'].map(q=>`<span><i style="background:${QCOLOR[q]}"></i>${q} ${QNAME[q]}　${res.counts[q]} 人</span>`).join('')}</div>
+    <div class="hr"></div>
+    <div style="overflow:auto"><table class="tb">
+      <tr><th>编号</th><th>身份</th><th class="num">加权总分</th><th class="num">S 层</th><th class="num">E 层</th><th>型别</th><th>短板两维</th></tr>
+      ${rows.slice(0,10).map(r=>{
+        const sc=r.slice(4,14);
+        const sh=sc.map((v,j)=>({v,j})).sort((a,b)=>a.v-b.v).slice(0,2).map(x=>DIMS[x.j].n).join('、');
+        return `<tr><td>${esc(pidLabel(r))}</td><td>${IDENT[r[1]]}</td><td class="num">${r[3]}</td>
+          <td class="num">${(sc.slice(0,5).reduce((a,b)=>a+b,0)/5).toFixed(1)}</td>
+          <td class="num">${(sc.slice(5).reduce((a,b)=>a+b,0)/5).toFixed(1)}</td>
+          <td><span class="tag" style="background:${QTINT[r[2]]};color:${QCOLOR[r[2]]}">${r[2]}</span></td>
+          <td class="muted">${sh}</td></tr>`;}).join('')}
+    </table></div>
+    <div class="small muted" style="margin-top:8px">按总分降序显示前 10 条；完整明细见导出文件。</div>
+  </div>`;
+  const bb=$('#upbars');
+  if(bb) bb.innerHTML=`<div class="sechead">十维均值（上传样本）</div>
+    ${DIMS.slice(0,5).map((d,i)=>barHtml(d,i,{sc:res.means})).join('')}
+    <div class="sechead" style="margin-top:12px">能力层</div>
+    ${DIMS.slice(5).map((d,i)=>barHtml(d,i+5,{sc:res.means})).join('')}`;
+  const btn=$('#expup');
+  if(btn) btn.onclick=()=>exportCSV(res.rows);
+}
+
+function pidLabel(r){ return r[14] || ('P'+String(r[0]).padStart(3,'0')); }
+function quadSVG(rows){
+  const Wd=720,Ht=600, pad={l:56,r:22,t:22,b:52};
+  const pw=Wd-pad.l-pad.r, ph=Ht-pad.t-pad.b;
+  const X=v=>pad.l+v/100*pw, Y=v=>pad.t+(100-v)/100*ph;
+  const quad=[['Ⅱ',0,CUT.s,CUT.e,100],['Ⅰ',CUT.s,100,CUT.e,100],['Ⅳ',0,CUT.s,0,CUT.e],['Ⅲ',CUT.s,100,0,CUT.e]];
+  let s=`<svg class="q" viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="四象限分类培养图">`;
+  quad.forEach(([q,x0,x1,y0,y1])=>{
+    s+=`<rect data-q="${q}" x="${X(x0)}" y="${Y(y1)}" width="${X(x1)-X(x0)}" height="${Y(y0)-Y(y1)}"
+      fill="${QTINT[q]}" stroke="#FFFFFF" stroke-width="1" style="cursor:pointer"/>`;
+  });
+  s+=`<line x1="${X(CUT.s)}" y1="${pad.t}" x2="${X(CUT.s)}" y2="${Ht-pad.b}" stroke="#B7C6BF" stroke-dasharray="5 5"/>`;
+  s+=`<line x1="${pad.l}" y1="${Y(CUT.e)}" x2="${Wd-pad.r}" y2="${Y(CUT.e)}" stroke="#B7C6BF" stroke-dasharray="5 5"/>`;
+  const lab={'Ⅱ':[pad.l+10,pad.t+26],'Ⅰ':[Wd-pad.r-10,pad.t+26],'Ⅳ':[pad.l+10,Ht-pad.b-14],'Ⅲ':[Wd-pad.r-10,Ht-pad.b-14]};
+  Object.keys(lab).forEach(q=>{
+    const [x,y]=lab[q], right = (q==='Ⅰ'||q==='Ⅲ');
+    s+=`<text class="qlab" x="${x}" y="${y}" fill="${QCOLOR[q]}" font-size="13" font-weight="700" text-anchor="${right?'end':'start'}">${q} ${QNAME[q]}</text>`;
+  });
+  s+=`<text x="${X(CUT.s)}" y="${Ht-pad.b+18}" fill="#8A9A93" font-size="11" text-anchor="middle">切点 ${CUT.s}</text>`;
+  s+=`<text x="${pad.l-8}" y="${Y(CUT.e)+4}" fill="#8A9A93" font-size="11" text-anchor="end">${CUT.e}</text>`;
+  rows.forEach(r=>{
+    const sc=r.slice(4);
+    const S=sc.slice(0,5).reduce((a,b)=>a+b,0)/5, E=sc.slice(5).reduce((a,b)=>a+b,0)/5;
+    s+=`<circle class="pt" cx="${X(S).toFixed(1)}" cy="${Y(E).toFixed(1)}" r="4.6" fill="${QCOLOR[r[2]]}"
+      fill-opacity=".72" stroke="#fff" stroke-width="1"><title>${pidLabel(r)}　${IDENT[r[1]]}　S ${S.toFixed(1)} / E ${E.toFixed(1)}　${r[2]}</title></circle>`;
+  });
+  s+=`<text x="${(pad.l+Wd-pad.r)/2}" y="${Ht-8}" fill="#5B6F66" font-size="12" text-anchor="middle">素养层均值（S1—S5，0—100 标准分）</text>`;
+  s+=`<text transform="translate(14 ${(pad.t+Ht-pad.b)/2}) rotate(-90)" fill="#5B6F66" font-size="12" text-anchor="middle">能力层均值（E1—E5）</text>`;
+  s+='</svg>';
+  return s;
+}
+
+function showQDetail(q, rows, counts, n){
+  const mine = rows.filter(r=>r[2]===q);
+  const cnt = new Array(10).fill(0);
+  mine.forEach(r=>{
+    const sc=r.slice(4);
+    sc.map((v,j)=>({v,j})).sort((a,b)=>a.v-b.v).slice(0,2).forEach(x=>cnt[x.j]++);
+  });
+  const top = cnt.map((c,i)=>({c,i})).filter(x=>x.c>0).sort((a,b)=>b.c-a.c).slice(0,3)
+    .map(x=>`${DIMS[x.i].n} ${x.c} 人`).join('、');
+  const adv = QADV[q];
+  const avgS = mine.length? (mine.reduce((a,r)=>a+r.slice(4,9).reduce((x,y)=>x+y,0)/5,0)/mine.length).toFixed(1):'—';
+  const avgE = mine.length? (mine.reduce((a,r)=>a+r.slice(9).reduce((x,y)=>x+y,0)/5,0)/mine.length).toFixed(1):'—';
+  $('#qdetail').innerHTML = `
+  <div class="adv">
+    <h4 style="color:${QCOLOR[q]}">${q} ${QNAME[q]}　${mine.length} 人（${(mine.length/n*100).toFixed(1)}%）　培养重点：${adv.t}</h4>
+    <div class="small" style="color:#3A5348">${adv.h}</div>
+    <ul>${adv.li.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="small" style="margin-top:10px"><b>本象限特征</b>：S 层均值 ${avgS}、E 层均值 ${avgE}；短板集中在前三位——${top||'—'}。</div>
+    <div class="small muted" style="margin-top:6px">名单：${mine.slice(0,26).map(r=>'P'+String(r[0]).padStart(3,'0')).join('、')}${mine.length>26?` 等 ${mine.length} 人`:''}</div>
+  </div>`;
+  $('#qdetail').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function renderQR(box, text){
+  box.innerHTML='';
+  phQR(box, text);
+  const draw=(QR)=>{ try{
+      QR.toCanvas(box._cv, text, {width:320,margin:1,color:{dark:'#1C3B32',light:'#FFFFFF'}}, function(e){
+        if(e){ phQR(box, text); return; }
+        const g=box.querySelector('.qrph'); if(g) g.remove();
+        box._cv.style.display='block';
+      });
+    }catch(e){ phQR(box, text); } };
+  if(window.QRCode){ draw(window.QRCode); return; }
+  const sc=document.createElement('script');
+  sc.src='https://fastly.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js';
+  sc.onload=()=>draw(window.QRCode);
+  document.head.appendChild(sc);
+}
+function phQR(box, text){
+  box.innerHTML='';
+  const N=25, g=document.createElement('div');
+  g.className='qrph'; g.style.gridTemplateColumns='repeat('+N+',1fr)'; g.style.gridTemplateRows='repeat('+N+',1fr)';
+  let h=0; for(let i=0;i<text.length;i++) h=(h*31+text.charCodeAt(i))%99991;
+  const isFinder=(r,c)=>{
+    for(const [r0,c0] of [[0,0],[0,N-7],[N-7,0]]){
+      const dr=r-r0, dc=c-c0;
+      if(dr>=0&&dr<7&&dc>=0&&dc<7){
+        const edge = dr===0||dr===6||dc===0||dc===6;
+        const core = dr>=2&&dr<=4&&dc>=2&&dc<=4;
+        return edge||core;
+      }
+      if(dr>=0&&dr<8&&dc>=0&&dc<8) return false;
+    }
+    return null;
+  };
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const f=isFinder(r,c);
+    let on;
+    if(f===true) on=true; else if(f===false) on=false;
+    else { h=(h*1103515245+12345)%2147483648; on=((h>>7)%100)<48; }
+    const d=document.createElement('i'); if(!on) d.className='w'; g.appendChild(d);
+  }
+  const cv=document.createElement('canvas'); cv.width=320; cv.height=320; cv.style.display='none';
+  box._cv=cv; box.appendChild(cv); box.appendChild(g);
+}
+function exportCSV(rows){
+  const head=['编号','身份','型别','加权总分','S层均值','E层均值',...DIMS.map(d=>d.c+d.n)];
+  const lines=[head.join(',')];
+  rows.forEach(r=>{
+    const sc=r.slice(4);
+    const S=(sc.slice(0,5).reduce((a,b)=>a+b,0)/5).toFixed(1);
+    const E=(sc.slice(5).reduce((a,b)=>a+b,0)/5).toFixed(1);
+    lines.push([pidLabel(r),IDENT[r[1]],QNAME[r[2]],r[3],S,E,...sc].join(','));
+  });
+  const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='科室十维测评明细.csv'; a.click(); URL.revokeObjectURL(a.href);
+  toast('已导出 CSV');
+}
+
+/* ================= 扫码答题入口（演示） ================= */
+function viewScan(code){
+  const d = LS('tm_dept',null);
+  $('#app').innerHTML = `
+  <div class="card" style="margin-top:34px;max-width:620px">
+    <span class="tag">科室 ${esc(code||'—')}</span>
+    <h3 style="margin-top:12px">扫码进入测评</h3>
+    <p class="small muted">本批次将随机分配 ${Math.random()<0.5?'A':'B'} 卷（以进入时刻为准，不可自选），两卷题量与时长相仿。</p>
+    <dl class="kv">
+      <dt>所属科室</dt><dd>${d?esc(d.name):'演示科室'}</dd>
+      <dt>作答方式</dt><dd>素养层 15 题 + 能力层 5 题案例，约 8 分钟</dd>
+      <dt>结果可见</dt><dd>本人可见全部十维；科室仅见编号与分布</dd>
+    </dl>
+    <div style="margin-top:18px"><button class="btn" id="start">开始答题</button>
+      <a class="btn ghost" data-go="#/">返回</a></div>
+  </div>`;
+  $('#start').onclick=()=>{ST.answers={};ST.idx=0;go('#/p/login');};
+}
+
+/* ================= 路由 ================= */
+function render(){
+  const h = location.hash || '#/';
+  if(h==='#/'||h==='') return viewHome();
+  if(h==='#/p/login') return viewPLogin();
+  if(h==='#/p/quiz') return viewQuiz();
+  if(h==='#/p/result') return viewResult();
+  if(h==='#/d/login') return viewDLogin();
+  if(h==='#/d/wait') return viewDWait();
+  if(h==='#/d/panel') return viewDPanel();
+  if(h.startsWith('#/s/')) return viewScan(h.slice(4));
+  viewHome();
+}
+document.addEventListener('click',function(e){
+  const a = e.target.closest && e.target.closest('[data-go]');
+  if(a){ e.preventDefault(); go(a.dataset.go); }
+});
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
